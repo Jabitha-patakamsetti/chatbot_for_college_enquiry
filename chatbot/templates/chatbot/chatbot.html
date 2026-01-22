@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUCE Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url("{% static 'images/bot1.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: #004080;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            z-index: 10;
+            display: inline-block;
+        }
+
+        /* Center the back button on mobile */
+        @media (max-width: 600px) {
+            .back-btn {
+                position: relative;
+                margin: 10px auto;
+                display: block;
+                text-align: center;
+                top: 0;
+                left: 0;
+            }
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 40px 80px auto auto; /* Push to the right on desktop */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            background: white;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Center on mobile */
+        @media (max-width: 1024px) {
+            .chat-container {
+                margin: 20px auto;
+            }
+        }
+
+        .chat-header {
+            background: #004080;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        .chat-content {
+            padding: 15px;
+            height: 400px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+            scroll-behavior: smooth;
+        }
+
+        .chat-content p {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            background: #007bff;
+            color: white;
+            text-align: right;
+        }
+
+        .bot-message {
+            background: #e0e0e0;
+            color: #333;
+            text-align: left;
+        }
+
+        .chat-input {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 0;
+        }
+
+        .chat-input button {
+            padding: 10px 15px;
+            background: #004080;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .mic-btn {
+            background: #28a745;
+        }
+
+        @media (max-width: 600px) {
+            .chat-input {
+                flex-direction: column;
+            }
+
+            .chat-input button {
+                width: 100%;
+            }
+
+            .chat-content {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back-btn">⬅️ Back to Home</a>
+
+<div class="chat-container">
+    <div class="chat-header">AUCE Chatbot</div>
+    <div class="chat-content" id="chat-content">
+        <p class="bot-message">Hello! I'm a chatbot for AUCE ITCA&CSE. How can I help you today?</p>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your message..." onkeydown="handleKey(event)">
+        <button onclick="sendMessage()">Send</button>
+        <button class="mic-btn" onclick="startSpeech()">🎤</button>
+    </div>
+</div>
+
+<script>
+    function handleKey(event) {
+        if (event.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+        const inputField = document.getElementById("user-input");
+        const input = inputField.value.trim();
+        if (!input) return;
+
+        const content = document.getElementById("chat-content");
+        content.innerHTML += `<p class="user-message">${input}</p>`;
+
+        fetch("/get_response/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": getCSRFToken()
+            },
+            body: `message=${encodeURIComponent(input)}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            content.innerHTML += `<p class="bot-message">${data.message}</p>`;
+            content.scrollTop = content.scrollHeight;
+            textToSpeech(data.message);
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            content.innerHTML += `<p class="bot-message">Error fetching response.</p>`;
+        });
+
+        inputField.value = "";
+    }
+
+    function getCSRFToken() {
+        const cookieValue = document.cookie
+            .split('; ')
+            .find(row => row.startsWith('csrftoken='))
+            ?.split('=')[1];
+        return cookieValue || "";
+    }
+
+    function textToSpeech(text) {
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "en-US";
+        window.speechSynthesis.speak(speech);
+    }
+
+    function startSpeech() {
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = "en-US";
+        recognition.start();
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById("user-input").value = transcript;
+            sendMessage();
+        };
+
+        recognition.onerror = (event) => {
+            console.error("STT Error:", event.error);
+            alert("Could not recognize speech. Please try again.");
+        };
+    }
+</script>
+
+</body>
+</html>

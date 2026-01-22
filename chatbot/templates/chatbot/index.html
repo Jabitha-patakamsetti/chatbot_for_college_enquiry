@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andhra University | Visakhapatnam</title>
+    {% comment %} <link rel="stylesheet" href="static/css/style.css"> {% endcomment %}
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #004080;
+            color: white;
+            padding: 40px 20px;
+        }
+        .header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 4px solid white;
+        }
+        .header div {
+            text-align: center;
+        }
+        .header h1{
+            margin: 0;
+        }
+        .slideshow-container {
+            max-width: 800px;
+            position: relative;
+            margin: 40px auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow:hidden;
+        }
+        .slides {
+            display: none;
+        }
+        .slides img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 15px;
+            color: white;
+            background-color: #004080;
+            border: none;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: 0.6s;
+            border-radius: 5px;
+            z-index: 10;
+        }
+        .next {
+            right: 10px;
+        }
+        .prev {
+            left: 10px;
+        }
+        .prev:hover, .next:hover {
+            background-color: #005bb5;
+        }
+        .contact {
+            text-align: center;
+            background-color: #004080;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 30px;
+        }
+        .contact h2, .contact p {
+            margin: 10px 0;
+        }
+        .chatbot-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .chatbot-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .chatbot-icon:hover {
+            background-color: #005bb5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="static/images/logo.jpg" alt="Andhra University">
+        <div>
+            <h1>Andhra University College Of Engineering</h1>
+        </div>
+    </div>
+    
+    <div class="slideshow-container">
+        <div class="slides">
+            <img src="static/images/cse.jpg" alt="AUCE Building">
+        </div>
+        <div class="slides">
+            <img src="static/images/itca.jpeg" alt="ITCA Department">
+        </div>
+        <div class="slides">
+            <img src="static/images/algorithm_block.jpeg" alt="ITCA Department">
+        </div>
+        <button class="prev" onclick="plusSlides(-1)">&#10094;</button>
+        <button class="next" onclick="plusSlides(1)">&#10095;</button>
+    </div>
+    
+    <div class="contact">
+        <h2>Contact Us</h2>
+        <p>Email: enquiry@andhrauniversity.edu.in</p>
+        <p>Phone: 0891 2844197</p>
+    </div>
+
+    
+    <div class="chatbot-icon">
+        <a href="{% url 'chatbot' %}" style="text-decoration: none; color: inherit;">
+            <img src="static/images/chatbot.jpg" alt="Chatbot">
+        </a>
+    </div>
+    
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+        
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+        
+        function showSlides(n) {
+            let slides = document.getElementsByClassName("slides");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex - 1].style.display = "block";
+        }
+    </script>
+</body>
+</html>

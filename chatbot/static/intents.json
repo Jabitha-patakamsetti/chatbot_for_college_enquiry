@@ -1,0 +1,107 @@
+
+{
+    "intents": [
+      {
+        "tag": "greeting",
+        "patterns": ["hi", "hello", "hey", "good morning", "good evening","HI","hai"],
+        "responses": ["Hello! How can I help you today?", "Hi there! What do you want to know?"]
+      },
+      {
+        "tag": "college_name",
+        "patterns": ["name of the college?", "which college details you have?", "Tell about college name?", "college name?", "Name of the college?"],
+        "responses": ["Andhra university college Of Engineering"]
+      },
+      {
+        "tag": "Principal",
+        "patterns": ["who is the principal of Auce?","who is the principal?","who is the principal","who is the principal of auce", "principal name", "Principal", "name of principal?","name of principal","name of the principal","name of the principal", "who is princiapl of auce?","who is princial"],
+        "responses": ["Prof. G.Sasibhusana Rao.For more details check out this page:https://www.andhrauniversity.edu.in/college/college-of-engineering/engineering-principal.html"]
+      },
+      {
+        "tag": "faculty",
+        "patterns": ["tell me about faculty","Faculty details", "Faculty?", "Faculty", "faculty details?", "Faculy of itca?","faculty of itca","faculty of cse?","faculty of cse","faculty of itca and cse?"],
+        "responses": ["To know about the faculty of all deparments check out this link:https://drive.google.com/file/d/1Dr61lDxgoVQYg-3B-Je7kUiGuf12Oyhw/view?usp=drivesdk"]
+      },
+      {
+        "tag": "lab",
+        "patterns": ["is lab facility there?", "lab facility", "labs", "are labs there?", "lab facility is available?","how's labs are going on?","lab"],
+        "responses": ["yes lab facility is there"]
+      },
+       {
+        "tag": "hostel",
+        "patterns": ["is hostel facility there?", "hostel facility", "hostel",  "hostel facility is available?","how's hostels?","hostels","is separate girls hostel there?","girls hostel"],
+        "responses": ["yes hostel facility is there and there is different hostels for boys and girls and they are near to campus"]
+      },
+      {
+        "tag": "library",
+        "patterns": ["is library facility there?", "library facility", "library", "are library there?", "library facility is available?","how's library are going on?"],
+        "responses": ["yes library facility is there"]
+      },
+
+      {
+        "tag":"name",
+        "patterns":["what Can I call you","what is your name?","name"],
+        "responses":["Im a bot"]
+      },
+      {
+        "tag": "courses",
+        "patterns": ["can you tell me about programs offered?","what courses are offered?","courses", "courses offered", "programs","programs offered"],
+        "responses": ["To know courses offered by AUCE check this link : https://www.andhrauniversity.edu.in/college/college-of-engineering/engineering-courses.html"]
+      },
+      {
+        "tag": "PG",
+        "patterns": ["PG", "Post graduation","pg"],
+        "responses": ["PG prgrams:MTECH,MCA,MSC "]
+      },
+      {
+        "tag":"UG",
+        "patterns":["UG","Under graduation","ug"],
+        "responses":["UG Programs:BTECH"]
+      },
+      {
+        "tag":"CSE and IT",
+        "patterns":["CSE and IT"],
+        "responses":["CSE courses:https://www.andhrauniversity.edu.in/college/college-of-engineering/engineering-departments/cse.html and ITCA courses:https://www.andhrauniversity.edu.in/college/college-of-engineering/engineering-departments/CSE-IT.html"]
+      },
+      {
+        "tag": "placements",
+        "patterns": ["do you offer placements?","placements in itca and cse", "jobs", "careers","are placaments there?","placements"],
+        "responses": ["Yes, AUCE provides excellent placement opportunities with top companies like TCS, Infosys,Wipro and more..You can check recent highest pacakage:https://youtu.be/QcMk_bFfuxY?si=rqEuEOAjBWRK1KDx"]
+      },
+      {
+        "tag": "scholarship",
+        "patterns": ["scholarship", "financial aid"],
+        "responses": ["We offer merit-based scholarships.For more details contact administration"]
+      },
+      {
+        "tag": "location",
+        "patterns": ["where is the itca department?","location", "where is college", "campus","where is itca located?"],
+        "responses": ["AUCE is located in Visakhapatnam, Andhra Pradesh, can check out location using this link:https://maps.app.goo.gl/Yjg9gJTDLFp6xZX59."]
+      },
+      {
+        "tag": "timings",
+        "patterns": ["timings", "class timings", "working hours"],
+        "responses": ["Our classes run from 9:00 AM to 4:00 PM, Monday to saturday and Office timings are from 10:00 A.M to 5 P.M"]
+      },
+      {
+        "tag": "Ending",
+        "patterns": ["Bye", "bye-bye", "see you again", "good bye", "thank you","bye","Bye-Bye"],
+        "responses": ["Bye!Have a nice day!","see you again!","bye","visit again"]
+      },
+      {
+        "tag":"Availability of pg",
+        "patterns":["is pg programs available"],
+        "responses":["yes"]
+      },
+      {
+        "tag":"departments",
+        "patterns":["Departments in auce","departments","what are the departments available"],
+        "responses":["To know about the departments available in AUCE check out this link :https://www.andhrauniversity.edu.in/college/college-of-engineering/engineering-departments.html"]
+      },
+      {
+        "tag":"HOD's",
+        "patterns":["Hod's","hod's of AUCE","hod's","hod's of all departments","HOD'S"],
+        "responses":["You can open this link to know about hod's of all deparmtnets:https://drive.google.com/file/d/1uEOyCafydrbXBVpSphaf458smEDIhBWg/view?usp=drivesdk"]
+      }
+    ]
+  }
+  
